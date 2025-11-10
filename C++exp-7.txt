@@ -1,0 +1,59 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+// Abstract Base Class
+class Shape {
+public:
+    virtual void calculateArea() = 0;  
+    virtual void displayArea() = 0;    
+    virtual ~Shape() {}              
+};
+
+class Circle : public Shape {
+private:
+    double radius;
+    double area;
+public:
+    Circle(double r) : radius(r), area(0) {}
+    void calculateArea() override {
+        area = M_PI * radius * radius;
+    }
+    void displayArea() override {
+        cout << "Area of Circle: " << area << endl;
+    }
+};
+
+class Rectangle : public Shape {
+private:
+    double length, width;
+    double area;
+public:
+    Rectangle(double l, double w) : length(l), width(w), area(0) {}
+    void calculateArea() override {
+        area = length * width;
+    }
+    void displayArea() override {
+        cout << "Area of Rectangle: " << area << endl;
+    }
+};
+
+int main() {
+    double radius, length, width;
+
+    cout << "Enter radius of the circle: ";
+    cin >> radius;
+    Shape* circle = new Circle(radius);
+    circle->calculateArea();
+    circle->displayArea();
+    delete circle;
+
+    cout << "Enter length and width of the rectangle: ";
+    cin >> length >> width;
+    Shape* rectangle = new Rectangle(length, width);
+    rectangle->calculateArea();
+    rectangle->displayArea();
+    delete rectangle;
+
+    return 0;
+}
